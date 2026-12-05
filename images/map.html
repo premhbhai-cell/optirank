@@ -1470,4 +1470,28 @@ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.textContent=e.
 var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){run(x.target);o.unobserve(x.target)}})},{threshold:.4});els.forEach(function(e){o.observe(e)});})();
 document.addEventListener('error',function(ev){var i=ev.target;if(i&&i.tagName==='IMG'&&!i.dataset.fb){i.dataset.fb=1;i.src='images/placeholder-web.svg'}},true);
 </script>
-<script src="js/optirank-anim.js"></script><script src="js/or-site.js"></script></body></html>
+<script src="js/optirank-anim.js"></script><script src="js/or-site.js"></script><script data-opti-loader-control="1">
+(function () {
+  "use strict";
+  var loader = document.getElementById("gkMainLoader");
+  if (!loader) return;
+
+  var hidden = false;
+  function hideLoaderAfterFullLoad() {
+    if (hidden) return;
+    hidden = true;
+    loader.classList.add("gk-orbit-hide");
+    window.setTimeout(function () {
+      if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+    }, 700);
+  }
+
+  /* Keep the loader visible while the browser is loading the document and its
+     normal dependent resources. The load event fires after that work completes. */
+  if (document.readyState === "complete") {
+    hideLoaderAfterFullLoad();
+  } else {
+    window.addEventListener("load", hideLoaderAfterFullLoad, { once: true });
+  }
+})();
+</script></body></html>
