@@ -1,0 +1,15 @@
+/* ===== OptiRank speed + loader safety (added) ===== */
+@keyframes orLoaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#gkMainLoader{animation:orLoaderFailsafe .4s ease 4.5s forwards}
+#gkMainLoader.gk-orbit-hide{animation:none}
+@media (max-width:991.98px){
+ html,body{height:auto!important;min-height:0!important}
+ #smooth-wrapper{position:static!important;inset:auto!important;width:100%!important;height:auto!important;overflow:visible!important}
+ #smooth-content{transform:none!important;translate:none!important;height:auto!important;overflow:visible!important;will-change:auto!important}
+ .navbar,.navbar.nav-scroll{position:fixed!important;top:0!important;bottom:auto!important;transform:none!important}
+}
+@media (max-width:767.98px){
+ .gk-particles,.gk-particle,.gk-stars,.gk-glow,.gk-cap{display:none!important}
+ .gk-ring,.gk-center-circle,.gk-letter{will-change:auto}
+}
+@media (prefers-reduced-motion:reduce){#gkMainLoader *{animation:none!important}}
