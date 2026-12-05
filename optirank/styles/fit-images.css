@@ -1,2 +1,0 @@
-/* Make every content photo fill its card neatly without stretching */
-img[src^="/__l5e/assets-v1/"]{object-fit:cover;object-position:center;max-width:100%}
